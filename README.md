@@ -1,8 +1,14 @@
 # ks_roadworks
 
-A duty-based roadworks job for KnightshiftRP on **Qbox/QBX**: multiple depots, vehicles, work areas, contracts, task markers, and bank payments.
+A duty-based roadworks job for KnightshiftRP on **Qbox/QBX**. Players clock on at a depot, pick a work area and a roadworks vehicle, complete task markers around the area, return to the depot, and are paid per task plus a completion bonus.
 
-Requires [ox_lib](https://github.com/overextended/ox_lib) and `qbx_core`.
+See [CHANGELOGS.md](CHANGELOGS.md) for release history.
+
+## Requirements
+
+- FiveM server with [Qbox/QBX](https://github.com/Qbox-project) (`qbx_core`)
+- [ox_lib](https://github.com/overextended/ox_lib)
+- Optional: `qbx_vehiclekeys` (falls back to the legacy `vehiclekeys:client:SetOwner` event)
 
 ## Installation
 
@@ -16,18 +22,49 @@ Requires [ox_lib](https://github.com/overextended/ox_lib) and `qbx_core`.
    ```
 
 3. Make sure the `roadworks` job exists in QBX.
+4. Restart the server or run `ensure ks_roadworks`.
 
-## Player flow
+## How it works
 
-1. Enter a depot point and press `E`, then toggle duty.
-2. Start an assignment by selecting an area and a roadworks vehicle.
-3. Complete every task marker and return to the starting depot.
-4. Collect the contract completion bonus.
+### Player flow
+
+1. Go to a depot point and press `E`.
+2. Toggle duty on or off (a roadworks job is required).
+3. Start an assignment by choosing a work area and a roadworks vehicle. The vehicle is spawned and keyed to you.
+4. Drive to the area and complete every task marker (a progress animation plays at each).
+5. Return to the starting depot to finish and collect the completion bonus.
+
+### What each part does
+
+- **Client (`client/main.lua`)** creates depot blips and interaction points, shows ox_lib menus and text UI, tracks task markers, draws the HUD, and runs the task progress animation.
+- **Server (`server/main.lua`)** is authoritative: it validates job and duty state, spawns and keys vehicles, tracks active shifts, checks your distance to each task and the depot, pays per-task and completion amounts, cleans up vehicles, and handles disconnects.
+- **Config** holds everything tunable; **locales** hold the English strings.
+
+### Included contracts
+
+| Contract | Area examples | Per task | Completion bonus |
+|---|---|---:|---:|
+| Pothole Repair | Downtown Los Santos, Sandy Shores | $1,100 | $2,200 |
+| Road Marking | Mission Row, Grapeseed | $950 | $1,900 |
+| Barrier Repair | Del Perro, Paleto Bay | $1,250 | $2,500 |
+
+Vehicles include the GTA construction dump truck, bulldozer, tipper, cement mixer, and utility trucks.
 
 ## Configuration
 
-- `config/shared.lua`: depots, vehicles, contracts, areas, task locations, blips, controls, HUD, shift limits.
-- `config/server.lua`: plate prefix and optional Discord webhook (leave empty to disable).
-- `locales/en.json`: English strings.
+- `config/shared.lua`: depots, vehicles, contracts, work areas, task locations, blips, controls, HUD, and shift limits.
+- `config/server.lua`: vehicle plate prefix and optional Discord webhook (leave `ServerConfig.Webhook` empty to disable).
+- `locales/en.json`: English notification strings.
 
-Development happens in the private KnightshiftScripting repository; this repository is the public release mirror.
+## File layout
+
+```text
+ks_roadworks/
+├── client/main.lua
+├── config/
+│   ├── server.lua
+│   └── shared.lua
+├── locales/en.json
+├── server/main.lua
+└── fxmanifest.lua
+```
