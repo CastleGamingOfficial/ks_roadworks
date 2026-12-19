@@ -52,9 +52,33 @@ Vehicles include the GTA construction dump truck, bulldozer, tipper, cement mixe
 
 ## Configuration
 
-- `config/shared.lua`: depots, vehicles, contracts, work areas, task locations, blips, controls, HUD, and shift limits.
-- `config/server.lua`: vehicle plate prefix and optional Discord webhook (leave `ServerConfig.Webhook` empty to disable).
-- `locales/en.json`, `locales/fr.json`: English and French strings. Set the language with `setr ox:locale fr` in `server.cfg` (ox_lib falls back to English if a string is missing). Available: `en`, `fr`.
+All options are plain Lua tables you can edit without touching the scripts. Restart the resource (`ensure ks_roadworks`) after changes.
+
+### `config/shared.lua`
+
+| Option | What it controls |
+|---|---|
+| `Config.ServerName` | Server name used in branding. |
+| `Config.Job` | `name` (job required), `requireJob`, `requireDuty`. |
+| `Config.Depots` | Depot id, label, ped model/coords, and vehicle spawn point. Add or remove entries freely. |
+| `Config.Vehicles` | Spawnable vehicles (`model`, `label`, `description`). Use any model on your server. |
+| `Config.Contracts` | Contract id, label, description, `perTask` pay and `completionBonus`. |
+| `Config.Areas` | Work areas and their task locations, linked to contracts. |
+| `Config.HUD` | `enabled` toggles the on-screen HUD. |
+| `Config.Blips` | Sprite, color, and scale for depot, task, and return blips. |
+| `Config.Controls` | `interact` key. |
+| `Config.Limits` | `taskDistance`, `depotDistance` (validation distances) and `maxShiftSeconds`. |
+
+### `config/server.lua`
+
+| Option | What it controls |
+|---|---|
+| `ServerConfig.PlatePrefix` | Plate prefix for spawned vehicles. |
+| `ServerConfig.Webhook` | Discord webhook URL; leave empty to disable logs. |
+
+### Locales
+
+`locales/en.json` and `locales/fr.json` hold the translatable UI strings. Set the language with `setr ox:locale fr` in `server.cfg` (falls back to English). Copy `en.json` to add another language. Note: some server-side error messages are currently written in English in the code.
 
 ## File layout
 
