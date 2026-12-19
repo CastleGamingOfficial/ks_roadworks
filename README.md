@@ -54,7 +54,7 @@ Vehicles include the GTA construction dump truck, bulldozer, tipper, cement mixe
 
 - `config/shared.lua`: depots, vehicles, contracts, work areas, task locations, blips, controls, HUD, and shift limits.
 - `config/server.lua`: vehicle plate prefix and optional Discord webhook (leave `ServerConfig.Webhook` empty to disable).
-- `locales/en.json`: English notification strings.
+- `locales/en.json`, `locales/fr.json`: English and French strings. Set the language with `setr ox:locale fr` in `server.cfg` (ox_lib falls back to English if a string is missing). Available: `en`, `fr`.
 
 ## File layout
 
@@ -64,7 +64,9 @@ ks_roadworks/
 ├── config/
 │   ├── server.lua
 │   └── shared.lua
-├── locales/en.json
+├── locales/
+│   ├── en.json
+│   └── fr.json
 ├── server/main.lua
 └── fxmanifest.lua
 ```

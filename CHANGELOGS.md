@@ -1,5 +1,8 @@
 # Changelog - ks_roadworks
 
+## v0.3.1
+- Added a French locale (`locales/fr.json`). Only the three UI strings that use the locale system are translated; server-side error messages are still English.
+
 ## v0.3
 - No functional changes to roadworks. Release aligned with the snowplow minimap highlight update.
 - First public release of this standalone repository.
