@@ -103,9 +103,9 @@ On start the console prints the version and whether a newer public release exist
 
 ## Speed lock
 
-Vehicles whose spawn name is listed in `Config.Vehicles` (plus `Config.SpeedLimit.extraModels`) are physically limited while a player drives them: **75 km/h on highways, freeways and interstates, 35 km/h on every other road**. The cap is applied with `SetVehicleMaxSpeed`, so players cannot exceed it, and it is removed when they leave the vehicle. Other vehicles are never limited.
+Vehicles whose spawn name is listed in `Config.Vehicles` (plus `Config.SpeedLimit.extraModels`) are physically limited while a player drives them: **45 mph on highways, freeways and interstates, 25 mph on every other road**. The cap is applied with `SetVehicleMaxSpeed`, so players cannot exceed it, and it is removed when they leave the vehicle. Other vehicles are never limited.
 
-Highways are detected by street name: a street whose name contains any entry of `highwayPatterns` ('fwy', 'freeway', 'hwy', 'highway', 'route', 'interstate') is a highway. Add exact names to `highwayStreets` or `cityStreets` to override. Configure `highway`, `city`, `enabled` and `extraModels` under `Config.SpeedLimit` in `config/shared.lua`; set `enabled = false` to turn it off. Moving from a highway onto a city street brings the vehicle down to the lower cap.
+Highways are detected by street name: a street whose name contains any entry of `highwayPatterns` ('fwy', 'freeway', 'hwy', 'highway', 'route', 'interstate') is a highway. Add exact names to `highwayStreets` or `cityStreets` to override. Configure `unit` (`'mph'` by default, or `'kmh'`), `highway`, `city`, `enabled` and `extraModels` under `Config.SpeedLimit` in `config/shared.lua`; set `enabled = false` to turn it off. Moving from a highway onto a city street brings the vehicle down to the lower cap.
 
 ## Customizing depots, vehicles, contracts and areas
 
@@ -170,7 +170,7 @@ All options are plain Lua tables you can edit without touching the scripts. Rest
 | `Config.Areas` | Work areas and their task locations, linked to contracts. |
 | `Config.HUD` | `enabled` toggles the on-screen HUD. |
 | `Config.Blips` | Sprite, color, and scale for depot, task, and return blips. |
-| `Config.SpeedLimit` | Speed lock: `enabled`, `highway`/`city` km/h, `highwayPatterns`, `highwayStreets`, `cityStreets`, `extraModels`. |
+| `Config.SpeedLimit` | Speed lock: `enabled`, `unit` (`mph`/`kmh`), `highway`/`city` speeds, `highwayPatterns`, `highwayStreets`, `cityStreets`, `extraModels`. |
 | `Config.Controls` | `interact` key. |
 | `Config.Limits` | `taskDistance`, `depotDistance` (validation distances) and `maxShiftSeconds`. |
 | `Config.Props` | `/roadworks` props menu: command, `requireJob`, limits, distances, lifetime, categories and models. |
